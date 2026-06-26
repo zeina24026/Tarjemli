@@ -1,29 +1,96 @@
+/* app/globals.css */
 @import "tailwindcss";
 @plugin "daisyui" {
-  themes: light, dark;
+  themes: retro, dark;
 }
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@theme {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Thème Clair (par défaut) */
+:root {
+  --background: #ffffff;
+  --background-start: #f0f0f0;
+  --background-end: #e0e0e0;
+  --foreground: #171717;
+  --foreground-secondary: #4a4a4a;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(0, 0, 0, 0.1);
+  --input-bg: rgba(0, 0, 0, 0.05);
+  --input-border: rgba(0, 0, 0, 0.15);
+  --glass-bg: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(0, 0, 0, 0.08);
+}
+
+/* Thème Sombre */
+[data-theme="dark"] {
+  --background: #0a0a0a;
+  --background-start: #0a0a0a;
+  --background-end: #1a1a1a;
+  --foreground: #ededed;
+  --foreground-secondary: #a0a0a0;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-border: rgba(255, 255, 255, 0.15);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.08);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Classes personnalisées pour le thème */
+.bg-page {
+  background: var(--background);
+}
+
+.bg-gradient-page {
+  background: linear-gradient(to bottom right, var(--background-start), var(--background-end));
+}
+
+.text-page {
+  color: var(--foreground);
+}
+
+.text-page-secondary {
+  color: var(--foreground-secondary);
+}
+
+.bg-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border-color: var(--card-border);
+}
+
+.bg-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border-color: var(--glass-border);
+}
+
+.bg-input {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+}
+
+/* Transition globale */
+* {
+  transition: background-color 0.3s ease, 
+              color 0.3s ease, 
+              border-color 0.3s ease, 
+              fill 0.3s ease, 
+              stroke 0.3s ease;
+}
+/* app/globals.css ou styles/globals.css */
+
+/* Évite les flashs de changement de thème */
+[data-theme] {
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
